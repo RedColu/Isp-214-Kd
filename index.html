@@ -140,6 +140,210 @@
             100% { transform: translateY(-50%); }
         }
 
+        /* НОВЫЕ ЭФФЕКТЫ: АНИМИРОВАННЫЕ ЗВЕЗДЫ И ЭФФЕКТЫ ПО БОКАМ */
+        .stars-left, .stars-right {
+            position: fixed;
+            top: 0;
+            width: 150px;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .stars-left {
+            left: 0;
+        }
+
+        .stars-right {
+            right: 0;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        /* Разные размеры звезд */
+        .star.small {
+            width: 1px;
+            height: 1px;
+            box-shadow: 0 0 3px 1px rgba(255, 255, 255, 0.8);
+        }
+
+        .star.medium {
+            width: 2px;
+            height: 2px;
+            box-shadow: 0 0 5px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        .star.large {
+            width: 3px;
+            height: 3px;
+            box-shadow: 0 0 8px 3px rgba(255, 255, 255, 1);
+        }
+
+        .star.color-1 {
+            background-color: var(--primary);
+            box-shadow: 0 0 10px 2px var(--primary-glow);
+        }
+
+        .star.color-2 {
+            background-color: var(--secondary);
+            box-shadow: 0 0 10px 2px var(--secondary-glow);
+        }
+
+        .star.color-3 {
+            background-color: var(--accent);
+            box-shadow: 0 0 10px 2px var(--accent-glow);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { 
+                opacity: 0.1; 
+                transform: scale(0.8);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes floatStar {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg); 
+            }
+            33% { 
+                transform: translateY(-20px) rotate(120deg); 
+            }
+            66% { 
+                transform: translateY(20px) rotate(240deg); 
+            }
+        }
+
+        /* Плавающие частицы */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Боковые неоновые полосы */
+        .neon-strip {
+            position: fixed;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                var(--primary) 10%, 
+                var(--secondary) 50%, 
+                var(--primary) 90%, 
+                transparent 100%);
+            opacity: 0.3;
+            z-index: -1;
+            filter: blur(1px);
+        }
+
+        .neon-strip.left {
+            left: 20px;
+            box-shadow: 0 0 20px var(--primary-glow),
+                        0 0 40px rgba(0, 240, 255, 0.2);
+        }
+
+        .neon-strip.right {
+            right: 20px;
+            box-shadow: 0 0 20px var(--secondary-glow),
+                        0 0 40px rgba(255, 61, 138, 0.2);
+        }
+
+        /* Плавающие геометрические фигуры */
+        .floating-shape {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+            filter: blur(1px);
+        }
+
+        .shape-1 {
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--primary);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            left: 5%;
+            top: 20%;
+            animation: floatShape 25s infinite linear;
+        }
+
+        .shape-2 {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--secondary);
+            border-radius: 50%;
+            right: 5%;
+            top: 60%;
+            animation: floatShape 20s infinite linear reverse;
+        }
+
+        .shape-3 {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--accent);
+            border-radius: 20% 80% 80% 20% / 20% 20% 80% 80%;
+            left: 8%;
+            bottom: 20%;
+            animation: floatShape 30s infinite linear;
+        }
+
+        @keyframes floatShape {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+            25% {
+                transform: translate(20px, -30px) rotate(90deg);
+                border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+            }
+            50% {
+                transform: translate(-15px, 20px) rotate(180deg);
+                border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+            }
+            75% {
+                transform: translate(30px, 10px) rotate(270deg);
+                border-radius: 20% 80% 80% 20% / 20% 20% 80% 80%;
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+        }
+
+        /* Анимированные линии соединения */
+        .connection-line {
+            position: fixed;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--primary) 50%, 
+                transparent 100%);
+            opacity: 0.2;
+            z-index: -1;
+            filter: blur(1px);
+            animation: pulseLine 4s infinite ease-in-out;
+        }
+
+        @keyframes pulseLine {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.3; }
+        }
+
         /* Header */
         .header {
             position: fixed;
@@ -1184,6 +1388,18 @@
             .nav-sidebar {
                 right: 1rem;
             }
+            
+            .stars-left, .stars-right {
+                width: 100px;
+            }
+            
+            .neon-strip.left, .neon-strip.right {
+                display: none;
+            }
+            
+            .floating-shape {
+                opacity: 0.05;
+            }
         }
 
         @media (max-width: 768px) {
@@ -1263,6 +1479,14 @@
                 right: 1rem;
                 left: 1rem;
             }
+            
+            .stars-left, .stars-right {
+                width: 50px;
+            }
+            
+            .floating-shape {
+                display: none;
+            }
         }
 
         @media (max-width: 480px) {
@@ -1299,6 +1523,10 @@
             }
 
             .nav-sidebar {
+                display: none;
+            }
+            
+            .stars-left, .stars-right {
                 display: none;
             }
         }
@@ -1373,6 +1601,19 @@
     
     <!-- Параллакс сетка -->
     <div class="bg-grid"></div>
+    
+    <!-- НОВЫЕ ЭФФЕКТЫ: ЗВЕЗДЫ И ЭФФЕКТЫ ПО БОКАМ -->
+    <div class="stars-left" id="starsLeft"></div>
+    <div class="stars-right" id="starsRight"></div>
+    
+    <!-- Неоновые полосы по бокам -->
+    <div class="neon-strip left"></div>
+    <div class="neon-strip right"></div>
+    
+    <!-- Плавающие геометрические фигуры -->
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
 
     <!-- Header -->
     <header class="header" id="header">
@@ -1776,6 +2017,120 @@
         // УТИЛИТЫ
         // ====================
         
+        // НОВАЯ ФУНКЦИЯ: Создание звездного поля
+        function createStarField() {
+            const starsLeft = document.getElementById('starsLeft');
+            const starsRight = document.getElementById('starsRight');
+            
+            // Очистка предыдущих звезд
+            starsLeft.innerHTML = '';
+            starsRight.innerHTML = '';
+            
+            // Создание звезд для левой панели
+            for (let i = 0; i < 50; i++) {
+                createStar(starsLeft, i);
+            }
+            
+            // Создание звезд для правой панели
+            for (let i = 0; i < 50; i++) {
+                createStar(starsRight, i);
+            }
+            
+            // Создание плавающих частиц
+            createFloatingParticles();
+        }
+        
+        function createStar(container, index) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            
+            // Случайный размер
+            const sizes = ['small', 'medium', 'large'];
+            const size = sizes[Math.floor(Math.random() * sizes.length)];
+            star.classList.add(size);
+            
+            // Случайный цвет (иногда цветная звезда)
+            if (Math.random() > 0.7) {
+                const colors = ['color-1', 'color-2', 'color-3'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                star.classList.add(color);
+            }
+            
+            // Случайная позиция
+            const top = Math.random() * 100;
+            const left = Math.random() * 100;
+            star.style.top = `${top}%`;
+            star.style.left = `${left}%`;
+            
+            // Случайная задержка анимации
+            const delay = Math.random() * 3;
+            star.style.animationDelay = `${delay}s`;
+            
+            container.appendChild(star);
+        }
+        
+        function createFloatingParticles() {
+            const particles = [];
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Случайный цвет
+                const colors = ['#00f0ff', '#ff3d8a', '#a855f7', '#ffffff'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.backgroundColor = color;
+                particle.style.boxShadow = `0 0 10px ${color}`;
+                
+                // Случайная позиция
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                particle.style.left = `${left}%`;
+                particle.style.top = `${top}%`;
+                
+                // Случайная анимация
+                const duration = 10 + Math.random() * 20;
+                const delay = Math.random() * 5;
+                particle.style.animation = `floatStar ${duration}s ${delay}s infinite linear`;
+                
+                document.body.appendChild(particle);
+                particles.push(particle);
+            }
+        }
+        
+        // НОВАЯ ФУНКЦИЯ: Создание соединений между звездами
+        function createConnections() {
+            const stars = document.querySelectorAll('.star');
+            const connections = [];
+            
+            // Создаем несколько соединений
+            for (let i = 0; i < 10; i++) {
+                const line = document.createElement('div');
+                line.className = 'connection-line';
+                
+                // Случайная позиция и размер
+                const width = 50 + Math.random() * 200;
+                const left = Math.random() * 100;
+                const top = 20 + Math.random() * 60;
+                
+                line.style.width = `${width}px`;
+                line.style.left = `${left}%`;
+                line.style.top = `${top}%`;
+                
+                // Случайный угол
+                const angle = Math.random() * 360;
+                line.style.transform = `rotate(${angle}deg)`;
+                
+                // Случайная задержка анимации
+                const delay = Math.random() * 4;
+                line.style.animationDelay = `${delay}s`;
+                
+                document.body.appendChild(line);
+                connections.push(line);
+            }
+        }
+
         // Обновление системного времени
         function updateSystemTime() {
             const now = new Date();
@@ -2491,6 +2846,10 @@
             updateSystemTime();
             setInterval(updateSystemTime, 1000);
             
+            // Создание звездного поля и эффектов
+            createStarField();
+            createConnections();
+            
             // Отрисовка историй
             renderStories();
             
@@ -2512,6 +2871,8 @@
             window.addEventListener('resize', () => {
                 confettiCanvas.width = window.innerWidth;
                 confettiCanvas.height = window.innerHeight;
+                createStarField();
+                createConnections();
             });
             
             // Показ приветственного сообщения
