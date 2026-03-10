@@ -1,0 +1,119 @@
+
+CREATE TABLE Магазин (
+    id_магазина SERIAL PRIMARY KEY,
+    название VARCHAR(255) NOT NULL,
+    адрес VARCHAR(500) NOT NULL
+);
+
+)
+
+CREATE TYPE role_type AS ENUM ('упр. магазин', 'упр. офис', 'HR');
+
+CREATE TABLE Пользователь (
+    id_пользователя SERIAL PRIMARY KEY,
+    ФИО VARCHAR(255) NOT NULL,
+    роль role_type NOT NULL,
+    почта VARCHAR(255) NOT NULL,
+    id_магазина INTEGER, 
+    
+    CONSTRAINT fk_magazin_polzovatel
+        FOREIGN KEY (id_магазина) 
+        REFERENCES Магазин (id_магазина)
+);
+
+
+CREATE TABLE Специалист (
+    id_специалиста SERIAL PRIMARY KEY,
+    ФИО VARCHAR(255) NOT NULL,
+    телефон VARCHAR(20),
+    почта VARCHAR(255),
+    специализация VARCHAR(255) NOT NULL,
+    доступен BOOLEAN NOT NULL DEFAULT TRUE, 
+    дата_добавления TIMESTAMP NOT NULL
+);
+
+
+CREATE TABLE Задание (
+    id_задания SERIAL PRIMARY KEY,
+    наименование_работ VARCHAR(255) NOT NULL,
+    пожелания_к_исполнителю TEXT,
+    дата_начала DATE NOT NULL,
+    дата_окончания DATE NOT NULL,
+    статус VARCHAR(20) NOT NULL DEFAULT 'новый', 
+    дата_создания TIMESTAMP NOT NULL,
+    дата_изменения TIMESTAMP NOT NULL,
+    
+    
+    id_автора INTEGER NOT NULL, 
+    id_магазина INTEGER NOT NULL, 
+    
+    CONSTRAINT fk_avtor_zadanie
+        FOREIGN KEY (id_автора) 
+        REFERENCES Пользователь (id_пользователя),
+        
+    CONSTRAINT fk_magazin_zadanie
+        FOREIGN KEY (id_магазина) 
+        REFERENCES Магазин (id_магазина)
+);
+
+
+CREATE TABLE Назначение (
+    id_назначения SERIAL PRIMARY KEY,
+    id_задания INTEGER NOT NULL,
+    id_специалиста INTEGER NOT NULL,
+    id_назначившего INTEGER NOT NULL, 
+    дата_назначения TIMESTAMP NOT NULL,
+    
+    
+    CONSTRAINT fk_zadanie_naznachenie
+        FOREIGN KEY (id_задания) 
+        REFERENCES Задание (id_задания),
+        
+    CONSTRAINT fk_specialist_naznachenie
+        FOREIGN KEY (id_специалиста) 
+        REFERENCES Специалист (id_специалиста),
+        
+    CONSTRAINT fk_naznachivshiy_naznachenie
+        FOREIGN KEY (id_назначившего) 
+        REFERENCES Пользователь (id_пользователя)
+);
+
+
+CREATE TABLE Заявка_на_подбор (
+    id_заявки SERIAL PRIMARY KEY,
+    id_задания INTEGER NOT NULL,
+    требования TEXT NOT NULL,
+    статус VARCHAR(20) NOT NULL DEFAULT 'новый',
+    id_автора INTEGER NOT NULL, 
+    id_HR INTEGER, 
+    дата_создания TIMESTAMP NOT NULL,
+    дата_закрытия TIMESTAMP,
+    
+    
+    CONSTRAINT fk_zadanie_zayavka
+        FOREIGN KEY (id_задания) 
+        REFERENCES Задание (id_задания),
+        
+    CONSTRAINT fk_avtor_zayavka
+        FOREIGN KEY (id_автора) 
+        REFERENCES Пользователь (id_пользователя),
+        
+    CONSTRAINT fk_hr_zayavka
+        FOREIGN KEY (id_HR) 
+        REFERENCES Пользователь (id_пользователя)
+);
+
+
+CREATE INDEX idx_polzovatel_magazin ON Пользователь (id_магазина);
+CREATE INDEX idx_zadanie_avtor ON Задание (id_автора);
+CREATE INDEX idx_zadanie_magazin ON Задание (id_магазина);
+CREATE INDEX idx_naznachenie_zadanie ON Назначение (id_задания);
+CREATE INDEX idx_naznachenie_specialist ON Назначение (id_специалиста);
+CREATE INDEX idx_naznachenie_naznachivshiy ON Назначение (id_назначившего);
+CREATE INDEX idx_zayavka_zadanie ON Заявка_на_подбор (id_задания);
+CREATE INDEX idx_zayavka_avtor ON Заявка_на_подбор (id_автора);
+CREATE INDEX idx_zayavka_hr ON Заявка_на_подбор (id_HR);
+
+COMMENT ON TABLE Специалист IS 'Система «Персонал»';
+COMMENT ON TABLE Магазин IS 'Система «Сервисные работы»';
+COMMENT ON TABLE Пользователь IS 'Система «Сервисные работы»';
